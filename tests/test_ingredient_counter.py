@@ -30,5 +30,6 @@ class TestIngredientCounter:
             final_counter = main_page.get_ingredient_counter_value(TestData.INGREDIENT_TRADITIONAL_SAUCE)
         
         with allure.step("Проверить что счетчик увеличился"):
-            assert final_counter > initial_counter, \
+            assert final_counter > initial_counter, (
                 f"Счетчик не увеличился: было {initial_counter}, стало {final_counter}"
+            )

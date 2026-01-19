@@ -3,6 +3,7 @@ from selenium.webdriver import ActionChains
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
+
 from config import Config
 
 
@@ -27,24 +28,25 @@ class BasePage:
         return self.wait.until(EC.presence_of_all_elements_located(locator))
 
     @allure.step("Кликнуть на элемент: {locator}")
-def click_element(self, locator):
-    
-    # 1. Ждём кликабельности
-    element = self.wait.until(EC.element_to_be_clickable(locator))
-    
-    # 2. Удаление модалки
-    self.execute_script("""
-        // Закрываем модалки 
-        document.querySelectorAll('.Modal_modal_overlay__x2ZCr').forEach(el => {
-            if (el) el.remove();
-        });
-    """)
-    
-    # 3. Прокрутка в центр
-    self.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
-    
-    # 4. JS клик
-    self.execute_script("arguments[0].click();", element)
+    def click_element(self, locator):
+        # 1. Ждём кликабельности
+        element = self.wait.until(EC.element_to_be_clickable(locator))
+
+        # 2. Удаление модалки
+        self.execute_script(
+            """
+            // Закрываем модалки
+            document.querySelectorAll('.Modal_modal_overlay__x2ZCr').forEach(el => {
+                if (el) el.remove();
+            });
+            """
+        )
+
+        # 3. Прокрутка в центр
+        self.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+
+        # 4. JS клик
+        self.execute_script("arguments[0].click();", element)
 
     @allure.step("Кликнуть на элемент через JavaScript")
     def click_element_via_js(self, element):
@@ -86,7 +88,9 @@ def click_element(self, locator):
 
     @allure.step("Дождаться загрузки страницы")
     def wait_for_page_load(self):
-        self.wait.until(lambda driver: driver.execute_script("return document.readyState") == "complete")
+        self.wait.until(
+            lambda driver: driver.execute_script("return document.readyState") == "complete"
+        )
 
     @allure.step("Перетащить элемент из {source_locator} в {target_locator}")
     def drag_and_drop(self, source_locator, target_locator):
@@ -171,9 +175,3 @@ def click_element(self, locator):
     def find_element_no_wait(self, locator):
         """Найти элемент без явного ожидания"""
         return self.driver.find_element(*locator)
-
-    @allure.step("Сделать паузу (только для отладки)")
-    def wait_simple(self, seconds):
-        """Простое ожидание - использовать только в крайних случаях!"""
-        import time
-        time.sleep(seconds)

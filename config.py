@@ -10,11 +10,11 @@ class Config:
     
     # Timeouts
     DEFAULT_TIMEOUT: int = int(os.getenv("DEFAULT_TIMEOUT", "15"))
-    IMPLICIT_TIMEOUT: int = int(os.getenv("IMPLICIT_TIMEOUT", "10"))
+    IMPLICIT_TIMEOUT: int = int(os.getenv("IMPLICIT_TIMEOUT", "0"))
     
     # Browser settings
     BROWSER: str = os.getenv("BROWSER", "chrome")
-    HEADLESS: bool = os.getenv("HEADLESS", "False").lower() == "true"
+    HEADLESS: bool = os.getenv("HEADLESS", "False").lower() in ("true", "1", "yes", "y")
     WINDOW_SIZE: str = os.getenv("WINDOW_SIZE", "1920,1080")
     
     # Test data

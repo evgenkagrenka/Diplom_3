@@ -29,7 +29,8 @@ class MainPageLocators:
     MODAL_INGREDIENT_NAME = (By.XPATH, "//div[contains(@class, 'Modal_modal__contentBox__sCy8X')]//p")
     
     # Конструктор заказа
-    BASKET = (By.XPATH, "//*[contains(text(), 'Перетяните булочку сюда')]/ancestor::ul")
+    #BASKET = (By.XPATH, "//*[contains(text(), 'Перетяните булочку сюда')]/ancestor::ul")
+    BASKET = (By.CSS_SELECTOR, "section[class*='BurgerConstructor_basket'] > ul")
     CONSTRUCTOR_ELEMENT = (By.CSS_SELECTOR, ".constructor-element")
     ORDER_BUTTON = (By.XPATH, "//button[contains(text(), 'Оформить заказ')]")
     
